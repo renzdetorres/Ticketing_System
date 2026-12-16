@@ -1,0 +1,46 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-brand-50: oklch(0.97 0.013 255);
+  --color-brand-100: oklch(0.93 0.03 255);
+  --color-brand-200: oklch(0.87 0.055 255);
+  --color-brand-500: oklch(0.58 0.15 255);
+  --color-brand-600: oklch(0.5 0.15 255);
+  --color-brand-700: oklch(0.42 0.13 255);
+  --color-brand-900: oklch(0.28 0.08 255);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+  }
+
+  /* A visible focus ring on every keyboard-focused control, never removed. */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+
+  /* Respect a reduced-motion preference for the sidebar and toast transitions. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Visible only once focused — the first tab stop on every page. */
+  .skip-link {
+    @apply sr-only rounded-md bg-brand-700 px-4 py-2 text-white;
+    @apply focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50;
+  }
+}
