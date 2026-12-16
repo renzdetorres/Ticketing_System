@@ -1,0 +1,17 @@
+{
+  "name": "ticketing-datavault-phase2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ticketing System Phase 2 PostgreSQL schema",
+  "scripts": {
+    "db:validate": "prisma validate",
+    "db:generate": "prisma generate",
+    "db:migrate:deploy": "prisma migrate deploy",
+    "test:schema": "node --test"
+  },
+  "devDependencies": {
+    "@prisma/client": "6.19.0",
+    "@electric-sql/pglite": "0.6.3",
+    "prisma": "6.19.0"
+  }
+}
