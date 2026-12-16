@@ -7,7 +7,7 @@
     "db:validate": "prisma validate",
     "db:generate": "prisma generate",
     "db:migrate:deploy": "prisma migrate deploy",
-    "test:schema": "node --test"
+    "test:schema": "node --test \"test/**/*.test.*js\""
   },
   "devDependencies": {
     "@prisma/client": "6.19.0",
